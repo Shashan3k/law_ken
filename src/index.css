@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Acumin Variable Concept", "Acumin Pro", Arial, sans-serif;
+  --font-sans: "Acumin Variable Concept", "Acumin Pro", Arial, sans-serif;
+  --color-navy: #11213a;
+  --color-navy-deep: #0b1729;
+  --color-gold: #eed487;
+  --color-bronze: #c49f5b;
+  --color-brown: #845333;
+  --color-paper: #f8f7f4;
+  --color-ink: #252a32;
+  --color-silver: #939393;
+  --color-line: #e3ded4;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.focus-ring-light:focus-visible {
+  outline-color: var(--color-navy);
+}
+
+.focus-ring-dark:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.brand-backdrop {
+  background-image: radial-gradient(ellipse at top right, #1b3557 0%, transparent 60%);
+}
+
+.brand-rule {
+  background: linear-gradient(90deg, var(--color-bronze), var(--color-gold), var(--color-brown));
+}

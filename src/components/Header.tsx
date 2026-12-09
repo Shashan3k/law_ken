@@ -82,6 +82,18 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         }`}
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 h-[74px] sm:h-[80px] flex items-center justify-between gap-6">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('/');
+            }}
+            className="focus-ring-dark py-1 shrink-0"
+            aria-label="KEN Advocates — Home"
+          >
+            <Wordmark variant="gold" />
+          </a>
+
           <nav
             className="hidden lg:flex items-center gap-5 xl:gap-7"
             aria-label="Primary Navigation"
@@ -124,18 +136,6 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           >
             <Menu className="h-6 w-6" strokeWidth={1.35} />
           </button>
-
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/');
-            }}
-            className="focus-ring-dark py-1 shrink-0"
-            aria-label="KEN Advocates — Home"
-          >
-            <Wordmark variant="gold" />
-          </a>
         </div>
       </header>
 
@@ -153,6 +153,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         >
           <div>
             <div className="flex items-center justify-between border-b border-bronze/30 pb-4">
+              <Wordmark variant="gold" />
               <button
                 type="button"
                 autoFocus
@@ -165,7 +166,6 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               >
                 <X className="h-6 w-6" strokeWidth={1.35} />
               </button>
-              <Wordmark variant="gold" />
             </div>
 
             <nav className="mt-8 flex flex-col space-y-1" aria-label="Mobile Primary Navigation">

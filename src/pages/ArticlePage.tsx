@@ -12,12 +12,12 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
 
   if (!article) {
     return (
-      <div className="bg-[#F7F5EF] py-20 px-5 sm:px-8">
-        <div className="mx-auto max-w-[680px] bg-[#FFFFFF] border border-[#E5E0D5] p-8 sm:p-10">
-          <h1 className="font-serif text-[32px] font-medium text-[#101D32]">
+      <div className="bg-paper py-20 px-5 sm:px-8">
+        <div className="mx-auto max-w-[680px] bg-white border border-line p-8 sm:p-10">
+          <h1 className="font-display text-[32px] font-medium text-navy">
             Publication not found
           </h1>
-          <p className="mt-3 font-sans text-[15px] text-[#343B46]">
+          <p className="mt-3 font-sans text-[15px] text-ink">
             The requested note could not be located in the chambers archive.
           </p>
           <div className="mt-6">
@@ -27,9 +27,9 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 e.preventDefault();
                 onNavigate('/insights');
               }}
-              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1"
+              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1"
             >
-              <ArrowLeft className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+              <ArrowLeft className="h-4 w-4 text-bronze" strokeWidth={1.35} />
               <span>Back to Insights</span>
             </a>
           </div>
@@ -39,9 +39,9 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
   }
 
   return (
-    <div className="bg-[#F7F5EF]">
+    <div className="bg-paper">
       {/* Article Header */}
-      <div className="bg-[#101D32] text-[#F7F5EF] border-b border-[#B69A62]/35">
+      <div className="bg-navy text-paper border-b border-bronze/35">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
           <div className="mx-auto max-w-[740px]">
             <a
@@ -50,27 +50,27 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                 e.preventDefault();
                 onNavigate('/insights');
               }}
-              className="focus-ring-dark inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[#C7AD7A] hover:text-[#F7F5EF] transition-colors"
+              className="focus-ring-dark inline-flex items-center gap-2 font-sans text-[13px] font-medium text-gold hover:text-paper transition-colors"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#B69A62]" strokeWidth={1.35} />
+              <ArrowLeft className="h-3.5 w-3.5 text-bronze" strokeWidth={1.35} />
               <span>Back to Insights</span>
             </a>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[12px] tracking-[0.1em] uppercase text-[#C7AD7A]">
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[12px] tracking-[0.1em] uppercase text-gold">
               <span>{article.date}</span>
-              <span className="text-[#B69A62]" aria-hidden="true">
+              <span className="text-bronze" aria-hidden="true">
                 ·
               </span>
               <span>{article.forum}</span>
-              <span className="text-[#B69A62]" aria-hidden="true">
+              <span className="text-bronze" aria-hidden="true">
                 ·
               </span>
               <span>{article.topic}</span>
             </div>
 
-            <div className="mt-4 h-px w-12 bg-[#B69A62]" aria-hidden="true" />
+            <div className="mt-4 h-px w-12 bg-bronze" aria-hidden="true" />
 
-            <h1 className="mt-5 font-serif text-[34px] sm:text-[44px] font-medium leading-[1.14] text-[#F7F5EF] text-balance">
+            <h1 className="mt-5 font-display text-[34px] sm:text-[44px] font-medium leading-[1.14] text-paper text-balance">
               {article.title}
             </h1>
           </div>
@@ -87,10 +87,10 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
 
           {article.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-serif text-[25px] sm:text-[28px] font-medium text-[#101D32]">
+              <h2 className="font-display text-[25px] sm:text-[28px] font-medium text-navy">
                 {section.heading}
               </h2>
-              <div className="mt-2.5 h-px w-8 bg-[#B69A62]" aria-hidden="true" />
+              <div className="mt-2.5 h-px w-8 bg-bronze" aria-hidden="true" />
               <PlaceholderBlock
                 className="mt-4"
                 label="ARTICLE BODY · PENDING ADVOCATE VERIFICATION"
@@ -100,28 +100,28 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
           ))}
 
           {/* Statutory Quote Block — subtle top/bottom hairline rules */}
-          <blockquote className="my-8 py-6 border-t border-b border-[#B69A62]/60 bg-[#FFFFFF] px-6">
-            <span className="block font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-[#101D32] mb-2">
+          <blockquote className="my-8 py-6 border-t border-b border-bronze/60 bg-white px-6">
+            <span className="block font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-navy mb-2">
               Statutory Extract
             </span>
-            <p className="font-serif text-[20px] leading-[1.55] italic text-[#101D32]">
+            <p className="font-display text-[20px] leading-[1.55] italic text-navy">
               {article.statutoryQuotePlaceholder}
             </p>
           </blockquote>
 
           {/* Related Statutory References Box */}
-          <aside className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-6 sm:p-7">
-            <h2 className="font-sans text-[12px] font-medium tracking-[0.14em] uppercase text-[#101D32] pb-3 border-b border-[#E5E0D5]">
+          <aside className="bg-white border border-line rounded-[2px] p-6 sm:p-7">
+            <h2 className="font-sans text-[12px] font-medium tracking-[0.14em] uppercase text-navy pb-3 border-b border-line">
               Related Statutory References
             </h2>
             <ul className="mt-4 space-y-2.5">
               {article.statutoryReferences.map((ref) => (
                 <li
                   key={ref}
-                  className="flex items-start gap-2.5 font-sans text-[14.5px] leading-[1.6] text-[#343B46]"
+                  className="flex items-start gap-2.5 font-sans text-[14.5px] leading-[1.6] text-ink"
                 >
                   <span
-                    className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-[#B69A62]"
+                    className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-bronze"
                     aria-hidden="true"
                   />
                   <span>{ref}</span>
@@ -130,16 +130,16 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
             </ul>
           </aside>
 
-          <div className="pt-4 border-t border-[#E5E0D5]">
+          <div className="pt-4 border-t border-line">
             <a
               href="/insights"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/insights');
               }}
-              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1"
+              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1"
             >
-              <ArrowLeft className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+              <ArrowLeft className="h-4 w-4 text-bronze" strokeWidth={1.35} />
               <span>Back to Insights</span>
             </a>
           </div>

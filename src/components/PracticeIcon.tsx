@@ -16,7 +16,7 @@ interface PracticeIconProps {
   className?: string;
 }
 
-export function PracticeIcon({ iconKey, className = 'h-5 w-5 text-[#B69A62]' }: PracticeIconProps) {
+export function PracticeIcon({ iconKey, className = 'h-5 w-5 text-bronze' }: PracticeIconProps) {
   const props = { className, strokeWidth: 1.25, 'aria-hidden': true as const };
 
   switch (iconKey) {

@@ -22,13 +22,13 @@ export function ArchitecturalFrame({
 }: ArchitecturalFrameProps) {
   const [hasError, setHasError] = useState(false);
 
-  const frameBorder = tone === 'dark' ? 'border-[#B69A62]/45' : 'border-[#E5E0D5]';
-  const captionColor = tone === 'dark' ? 'text-[#C7AD7A]' : 'text-[#343B46]';
+  const frameBorder = tone === 'dark' ? 'border-bronze/45' : 'border-line';
+  const captionColor = tone === 'dark' ? 'text-gold' : 'text-ink';
 
   return (
     <figure className={`m-0 ${className}`}>
       <div
-        className={`relative overflow-hidden border ${frameBorder} bg-[#0A1424] ${aspectClass}`}
+        className={`relative overflow-hidden border ${frameBorder} bg-navy-deep ${aspectClass}`}
       >
         {!hasError ? (
           <img
@@ -40,12 +40,12 @@ export function ArchitecturalFrame({
           />
         ) : (
           <div
-            className="flex h-full w-full flex-col items-center justify-center bg-[#0A1424] px-6 text-center text-[#F7F5EF]"
+            className="flex h-full w-full flex-col items-center justify-center bg-navy-deep px-6 text-center text-paper"
             role="img"
             aria-label={alt}
           >
-            <Landmark className="h-7 w-7 text-[#B69A62] mb-3" strokeWidth={1.25} />
-            <span className="font-sans text-[11px] tracking-[0.16em] uppercase text-[#C7AD7A]">
+            <Landmark className="h-7 w-7 text-bronze mb-3" strokeWidth={1.25} />
+            <span className="font-sans text-[11px] tracking-[0.16em] uppercase text-gold">
               Licensed architectural photograph – to be supplied
             </span>
           </div>

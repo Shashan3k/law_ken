@@ -1,15 +1,15 @@
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   ARCHITECTURAL_IMAGES,
   FIRM_INFO,
   FORUMS_ROLL,
-  HERO_FORUMS,
   INSIGHTS_ARTICLES,
   PARTNERS,
   PRACTICE_AREAS,
 } from '../data/chambersData';
 import { ArchitecturalFrame } from '../components/ArchitecturalFrame';
 import { PracticeIcon } from '../components/PracticeIcon';
+import { BRAND_SEAL } from '../components/Wordmark';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -20,105 +20,90 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div>
-      {/* HERO: Full-Width Primary Navy Institutional Edition */}
-      <section className="bg-[#101D32] text-[#F7F5EF] border-b border-[#B69A62]/40">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Left Column */}
-            <div className="lg:col-span-7 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-[#B69A62]" aria-hidden="true" />
-                  <p className="font-sans text-[11px] sm:text-[12px] font-medium tracking-[0.18em] uppercase text-[#C7AD7A]">
-                    {FIRM_INFO.locationLabel}
-                  </p>
-                </div>
-
-                <h1 className="mt-6 font-serif text-[44px] sm:text-[56px] lg:text-[64px] font-semibold tracking-[0.05em] leading-[1.04] text-[#F7F5EF] text-balance">
-                  {FIRM_INFO.name}
-                </h1>
-
-                <p className="mt-3 font-serif text-[21px] sm:text-[24px] font-medium text-[#C7AD7A]">
-                  {FIRM_INFO.descriptor}
-                </p>
-
-                <p className="mt-6 font-sans text-[16px] sm:text-[17px] leading-[1.72] text-[#F7F5EF]/90 max-w-[60ch]">
-                  {FIRM_INFO.heroSupportingText}
-                </p>
-
-                {/* Chambers Address & Primary Forums Ledger */}
-                <div className="mt-9 pt-7 border-t border-[#B69A62]/30 grid grid-cols-1 sm:grid-cols-12 gap-8">
-                  <div className="sm:col-span-5">
-                    <h2 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#C7AD7A]">
-                      Chambers Address
-                    </h2>
-                    <p className="mt-2.5 font-sans text-[14.5px] leading-[1.65] text-[#F7F5EF]/85">
-                      {FIRM_INFO.address}
-                    </p>
-                  </div>
-
-                  <div className="sm:col-span-7">
-                    <h2 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#C7AD7A]">
-                      Primary Forums
-                    </h2>
-                    <ol className="mt-2.5 space-y-2">
-                      {HERO_FORUMS.map((forum, index) => (
-                        <li
-                          key={forum}
-                          className="flex items-baseline gap-3 font-sans text-[13.5px] leading-[1.5] text-[#F7F5EF]/85"
-                        >
-                          <span className="font-serif text-[14px] text-[#C7AD7A] tabular-nums shrink-0">
-                            0{index + 1}
-                          </span>
-                          <span>{forum}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-9 pt-4">
-                <a
-                  href="#about-section"
-                  className="focus-ring-dark inline-flex items-center gap-2 font-sans text-[12px] font-medium tracking-[0.16em] uppercase text-[#C7AD7A] hover:text-[#F7F5EF] transition-colors"
-                >
-                  <span>Scroll</span>
-                  <ArrowDown className="h-3.5 w-3.5 text-[#B69A62]" strokeWidth={1.35} />
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Framed Architectural Plate */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="border border-[#B69A62]/35 bg-[#0A1424] p-3 sm:p-4 flex-1 flex flex-col">
-                <ArchitecturalFrame
-                  tone="dark"
-                  src={ARCHITECTURAL_IMAGES.madrasHighCourt.src}
-                  alt={ARCHITECTURAL_IMAGES.madrasHighCourt.alt}
-                  caption={ARCHITECTURAL_IMAGES.madrasHighCourt.caption}
-                  aspectClass="aspect-[3/4] lg:h-full lg:aspect-auto min-h-[380px]"
-                  className="flex-1 flex flex-col"
-                />
-              </div>
+      <section aria-labelledby="home-title" className="brand-backdrop bg-navy text-white">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-16">
+          <div className="@container">
+            <p className="flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-gold">
+              <span className="brand-rule h-px w-9 shrink-0" aria-hidden="true" />
+              {FIRM_INFO.locationLabel}
+            </p>
+            <h1 id="home-title" className="mt-5 text-[clamp(3.1rem,9.5vw,6.6rem)] font-black leading-[0.92] tracking-[-0.06em] lg:text-[clamp(3.1rem,18.2cqw,6.6rem)]">
+              KEN <span className="block">Advocates</span>
+            </h1>
+            <p className="mt-6 text-base font-semibold text-gold sm:text-lg">Partnership Firm of Advocates</p>
+            <p className="mt-3 max-w-[43ch] text-base leading-relaxed text-paper/85 sm:text-lg">
+              {FIRM_INFO.heroSupportingText}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href="/practice-areas"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('/practice-areas');
+                }}
+                className="focus-ring-dark inline-flex min-h-12 items-center gap-5 rounded-sm bg-gold px-5 py-3 text-sm font-bold text-navy transition-colors hover:bg-white"
+              >
+                Practice Areas <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/about"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('/about');
+                }}
+                className="focus-ring-dark inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-gold"
+              >
+                About the Firm <ArrowUpRight className="size-4 text-gold" aria-hidden="true" />
+              </a>
             </div>
           </div>
+
+          <figure className="relative overflow-hidden rounded-sm border border-bronze/65 bg-navy-deep">
+            <img
+              src={ARCHITECTURAL_IMAGES.madrasHighCourt.src}
+              alt={ARCHITECTURAL_IMAGES.madrasHighCourt.alt}
+              width={896}
+              height={1200}
+              fetchPriority="high"
+              className="h-[clamp(16rem,49vw,32rem)] w-full object-cover object-[center_37%]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-deep/95 via-transparent" aria-hidden="true" />
+            <img
+              src={BRAND_SEAL}
+              alt=""
+              width={429}
+              height={428}
+              className="absolute right-3 bottom-13 size-18 sm:right-5 sm:bottom-15 sm:size-24 lg:size-27"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-4 py-4 text-xs leading-snug text-white sm:px-5 sm:text-sm">
+              <span className="h-px w-5 shrink-0 bg-gold" aria-hidden="true" />
+              Madras High Court · Architectural study
+            </figcaption>
+          </figure>
         </div>
+        <div className="brand-rule h-[2px]" aria-hidden="true" />
       </section>
 
+      <div className="border-b border-line bg-white">
+        <div className="mx-auto grid max-w-[1280px] gap-4 px-5 py-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6 sm:px-8 lg:px-10">
+          <span className="text-xs font-bold tracking-[0.14em] text-brown uppercase">Chambers</span>
+          <address className="text-sm leading-relaxed text-ink not-italic">{FIRM_INFO.address}</address>
+        </div>
+      </div>
+
       {/* SECTION A: ABOUT (Warm Ivory Broadsheet Spread) */}
-      <section id="about-section" className="bg-[#F7F5EF] border-b border-[#E5E0D5]">
+      <section id="about-section" className="bg-paper border-b border-line">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-16 sm:py-22">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#343B46]">
+              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-ink">
                 The Chambers
               </p>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-[34px] sm:text-[42px] font-medium leading-[1.14] text-[#101D32] text-balance">
-                A Legal Practice Based in Chennai
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <h2 className="mt-4 font-display tracking-tight text-[34px] sm:text-[42px] font-bold leading-[1.14] text-navy text-balance">
+                A legal practice based in Chennai
               </h2>
-              <p className="mt-6 font-sans text-[16px] sm:text-[17px] leading-[1.75] text-[#343B46] max-w-[64ch]">
+              <p className="mt-6 font-sans text-[16px] sm:text-[17px] leading-[1.75] text-ink max-w-[64ch]">
                 {FIRM_INFO.aboutSummaryText}
               </p>
               <div className="mt-8">
@@ -128,10 +113,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('/about');
                   }}
-                  className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1 hover:text-[#343B46] transition-colors"
+                  className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1 hover:text-ink transition-colors"
                 >
                   <span>About the Firm</span>
-                  <ArrowRight className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+                  <ArrowRight className="h-4 w-4 text-bronze" strokeWidth={1.35} />
                 </a>
               </div>
             </div>
@@ -149,15 +134,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* SECTION B: PRACTICE AREAS (Ruled 3x3 Gazette Matrix) */}
-      <section className="bg-[#FFFFFF] border-b border-[#E5E0D5]">
+      <section className="bg-white border-b border-line">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-16 sm:py-22">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
             <div>
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#343B46]">
-                Areas of Work
-              </p>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-[34px] sm:text-[42px] font-medium leading-[1.14] text-[#101D32]">
+              <h2 className="font-display tracking-tight text-[34px] sm:text-[42px] font-bold leading-[1.14] text-navy">
                 Practice Areas
               </h2>
             </div>
@@ -167,14 +148,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('/practice-areas');
               }}
-              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1 self-start sm:self-auto"
+              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1 self-start sm:self-auto"
             >
-              <span>Complete Practice Index</span>
-              <ArrowRight className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+              <span>View all practice areas</span>
+              <ArrowRight className="h-4 w-4 text-bronze" strokeWidth={1.35} />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 bg-[#E5E0D5] gap-px border border-[#E5E0D5]">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PRACTICE_AREAS.map((area) => (
               <a
                 key={area.slug}
@@ -183,34 +164,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   e.preventDefault();
                   onNavigate(`/practice-areas#${area.slug}`);
                 }}
-                className="focus-ring-light group relative bg-[#FFFFFF] hover:bg-[#F7F5EF] p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+                className="focus-ring-light group flex items-center gap-4 rounded-sm border border-line bg-paper px-5 py-5 transition-colors duration-200 hover:border-bronze hover:bg-white sm:px-6"
               >
-                <span
-                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#B69A62] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  aria-hidden="true"
-                />
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-serif text-[28px] font-medium leading-none text-[#B69A62] tabular-nums">
-                      {area.number}
-                    </span>
-                    <PracticeIcon iconKey={area.iconKey} className="h-5 w-5 text-[#101D32]" />
-                  </div>
-                  <h3 className="mt-5 font-serif text-[23px] font-medium leading-[1.26] text-[#101D32]">
-                    {area.homeTitle}
-                  </h3>
-                  <p className="mt-3 font-sans text-[13.5px] leading-[1.6] italic text-[#343B46]">
-                    {area.summaryPlaceholder}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-[#E5E0D5] flex items-center justify-between font-sans text-[13px] font-medium text-[#101D32]">
-                  <span>View section</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 text-[#B69A62] transition-transform duration-200 group-hover:translate-x-0.5"
-                    strokeWidth={1.35}
-                  />
-                </div>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy text-gold">
+                  <PracticeIcon iconKey={area.iconKey} className="size-5" />
+                </span>
+                <h3 className="flex-1 text-base font-semibold leading-snug text-navy sm:text-lg">
+                  {area.homeTitle}
+                </h3>
+                <ArrowUpRight className="size-4 shrink-0 text-brown transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -218,35 +180,35 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* SECTION C: FORUMS OF APPEARANCE (Deep Navy Engraved Roll) */}
-      <section className="bg-[#0A1424] text-[#F7F5EF] border-b border-[#B69A62]/30">
+      <section className="bg-navy-deep text-paper border-b border-bronze/30">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-16 sm:py-22">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-[104px]">
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#C7AD7A]">
+              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-gold">
                 Institutional Roll
               </p>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-[34px] sm:text-[40px] font-medium leading-[1.14] text-[#F7F5EF]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <h2 className="mt-4 font-display tracking-tight text-[34px] sm:text-[40px] font-bold leading-[1.14] text-paper">
                 Forums of Appearance
               </h2>
-              <p className="mt-4 font-sans text-[15px] leading-[1.68] text-[#F7F5EF]/80">
+              <p className="mt-4 font-sans text-[15px] leading-[1.68] text-paper/80">
                 Judicial, quasi-judicial, and arbitral forums across Chennai, Tamil Nadu, and India.
               </p>
             </div>
 
-            <div className="lg:col-span-8 border-t border-[#B69A62]/40">
+            <div className="lg:col-span-8 border-t border-bronze/40">
               {FORUMS_ROLL.map((forum) => (
                 <div
                   key={forum.numeral}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 border-b border-[#B69A62]/25 items-baseline"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 border-b border-bronze/25 items-baseline"
                 >
-                  <div className="sm:col-span-2 font-serif text-[16px] text-[#C7AD7A] tracking-[0.1em]">
+                  <div className="sm:col-span-2 font-display text-[16px] text-gold tracking-[0.1em]">
                     {forum.numeral}.
                   </div>
-                  <div className="sm:col-span-5 font-serif text-[23px] font-medium text-[#F7F5EF]">
+                  <div className="sm:col-span-5 font-display text-[23px] font-medium text-paper">
                     {forum.name}
                   </div>
-                  <div className="sm:col-span-5 font-sans text-[14px] leading-[1.6] text-[#F7F5EF]/80">
+                  <div className="sm:col-span-5 font-sans text-[14px] leading-[1.6] text-paper/80">
                     {forum.detail}
                   </div>
                 </div>
@@ -257,15 +219,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* SECTION D: PARTNERS */}
-      <section className="bg-[#F7F5EF] border-b border-[#E5E0D5]">
+      <section className="bg-paper border-b border-line">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-16 sm:py-22">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E5E0D5]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-line">
             <div>
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#343B46]">
+              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-ink">
                 Partnership Roll
               </p>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-[34px] sm:text-[42px] font-medium leading-[1.14] text-[#101D32]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <h2 className="mt-4 font-display tracking-tight text-[34px] sm:text-[42px] font-bold leading-[1.14] text-navy">
                 Partners
               </h2>
             </div>
@@ -275,10 +237,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('/partners');
               }}
-              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1 self-start sm:self-auto"
+              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1 self-start sm:self-auto"
             >
               <span>View partner particulars</span>
-              <ArrowRight className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+              <ArrowRight className="h-4 w-4 text-bronze" strokeWidth={1.35} />
             </a>
           </div>
 
@@ -291,27 +253,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   e.preventDefault();
                   onNavigate(`/partners#${partner.id}`);
                 }}
-                className="focus-ring-light group bg-[#FFFFFF] border border-[#E5E0D5] p-4 flex flex-col hover:border-[#B69A62] transition-colors duration-200"
+                className="focus-ring-light group bg-white border border-line p-4 flex flex-col hover:border-bronze transition-colors duration-200"
               >
-                <div className="aspect-[4/5] w-full border border-dashed border-[#E5E0D5] bg-[#F7F5EF] flex flex-col items-center justify-center px-4 text-center">
-                  <div className="h-14 w-14 border border-[#B69A62]/60 flex items-center justify-center">
-                    <span className="font-serif text-[22px] font-medium tracking-[0.12em] text-[#101D32]">
-                      {partner.initials}
-                    </span>
-                  </div>
-                  <span className="mt-4 font-sans text-[10.5px] font-medium tracking-[0.14em] uppercase text-[#101D32]">
-                    To Be Supplied By Firm
-                  </span>
-                  <span className="mt-1 font-sans text-[13px] italic text-[#343B46]">
-                    [Partner photograph]
-                  </span>
+                <div className="flex size-13 items-center justify-center rounded-full border border-bronze/45 bg-paper text-lg font-bold tracking-tight text-navy" aria-hidden="true">
+                  {partner.initials}
                 </div>
 
                 <div className="mt-5 px-1 pb-1">
-                  <h3 className="font-serif text-[22px] font-medium leading-[1.25] text-[#101D32] group-hover:text-[#343B46] transition-colors">
+                  <h3 className="font-display text-[22px] font-medium leading-[1.25] text-navy group-hover:text-ink transition-colors">
                     {partner.name}
                   </h3>
-                  <p className="mt-1 font-sans text-[12px] tracking-[0.12em] uppercase text-[#343B46]">
+                  <p className="mt-1 font-sans text-[12px] tracking-[0.12em] uppercase text-ink">
                     {partner.designation}
                   </p>
                 </div>
@@ -322,15 +274,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* SECTION E: INSIGHTS (Broadsheet Editorial Hierarchy) */}
-      <section className="bg-[#FFFFFF] border-b border-[#E5E0D5]">
+      <section className="bg-white border-b border-line">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-16 sm:py-22">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E5E0D5]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-line">
             <div>
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#343B46]">
+              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-ink">
                 Academic & Statutory Reference
               </p>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-[34px] sm:text-[42px] font-medium leading-[1.14] text-[#101D32]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <h2 className="mt-4 font-display tracking-tight text-[34px] sm:text-[42px] font-bold leading-[1.14] text-navy">
                 Insights & Publications
               </h2>
             </div>
@@ -340,16 +292,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('/insights');
               }}
-              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1 self-start sm:self-auto"
+              className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1 self-start sm:self-auto"
             >
               <span>All publications</span>
-              <ArrowRight className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+              <ArrowRight className="h-4 w-4 text-bronze" strokeWidth={1.35} />
             </a>
           </div>
 
           {/* Lead Publication Row */}
           {leadArticle && (
-            <article className="py-9 border-b border-[#E5E0D5] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <article className="py-9 border-b border-line grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5">
                 <ArchitecturalFrame
                   src={ARCHITECTURAL_IMAGES.stoneArches.src}
@@ -358,30 +310,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 />
               </div>
               <div className="lg:col-span-7">
-                <div className="font-sans text-[12px] tracking-[0.06em] uppercase text-[#343B46]">
+                <div className="font-sans text-[12px] tracking-[0.06em] uppercase text-ink">
                   <span>{leadArticle.date}</span>
-                  <span className="mx-2 text-[#B69A62]" aria-hidden="true">
+                  <span className="mx-2 text-bronze" aria-hidden="true">
                     ·
                   </span>
                   <span>{leadArticle.topic}</span>
                 </div>
-                <h3 className="mt-3 font-serif text-[28px] sm:text-[34px] font-medium leading-[1.2] text-[#101D32]">
+                <h3 className="mt-3 font-display text-[28px] sm:text-[34px] font-medium leading-[1.2] text-navy">
                   <a
                     href={`/insights/${leadArticle.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(`/insights/${leadArticle.slug}`);
                     }}
-                    className="focus-ring-light hover:text-[#343B46] transition-colors"
+                    className="focus-ring-light hover:text-ink transition-colors"
                   >
                     {leadArticle.title}
                   </a>
                 </h3>
-                <p className="mt-3 font-sans text-[14px] text-[#343B46]">
+                <p className="mt-3 font-sans text-[14px] text-ink">
                   Forum: {leadArticle.forum}
-                </p>
-                <p className="mt-4 font-sans text-[14.5px] leading-[1.65] italic text-[#343B46] border border-dashed border-[#E5E0D5] bg-[#F7F5EF]/60 px-4 py-3">
-                  {leadArticle.abstractPlaceholder}
                 </p>
                 <div className="mt-6">
                   <a
@@ -390,10 +339,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       e.preventDefault();
                       onNavigate(`/insights/${leadArticle.slug}`);
                     }}
-                    className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1"
+                    className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1"
                   >
                     <span>Read article</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B69A62]" strokeWidth={1.35} />
+                    <ArrowRight className="h-3.5 w-3.5 text-bronze" strokeWidth={1.35} />
                   </a>
                 </div>
               </div>
@@ -401,33 +350,33 @@ export function HomePage({ onNavigate }: HomePageProps) {
           )}
 
           {/* Secondary Two Columns */}
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E5E0D5]">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-line">
             {secondaryArticles.map((article, index) => (
               <article
                 key={article.slug}
                 className={`py-8 ${index === 0 ? 'md:pr-8' : 'md:pl-8'} flex flex-col justify-between`}
               >
                 <div>
-                  <div className="font-sans text-[12px] tracking-[0.06em] uppercase text-[#343B46]">
+                  <div className="font-sans text-[12px] tracking-[0.06em] uppercase text-ink">
                     <span>{article.date}</span>
-                    <span className="mx-2 text-[#B69A62]" aria-hidden="true">
+                    <span className="mx-2 text-bronze" aria-hidden="true">
                       ·
                     </span>
                     <span>{article.topic}</span>
                   </div>
-                  <h3 className="mt-3 font-serif text-[24px] font-medium leading-[1.26] text-[#101D32]">
+                  <h3 className="mt-3 font-display text-[24px] font-medium leading-[1.26] text-navy">
                     <a
                       href={`/insights/${article.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(`/insights/${article.slug}`);
                       }}
-                      className="focus-ring-light hover:text-[#343B46] transition-colors"
+                      className="focus-ring-light hover:text-ink transition-colors"
                     >
                       {article.title}
                     </a>
                   </h3>
-                  <p className="mt-3 font-sans text-[13.5px] text-[#343B46]">
+                  <p className="mt-3 font-sans text-[13.5px] text-ink">
                     Forum: {article.forum}
                   </p>
                 </div>
@@ -439,10 +388,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       e.preventDefault();
                       onNavigate(`/insights/${article.slug}`);
                     }}
-                    className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1"
+                    className="focus-ring-light inline-flex items-center gap-2 font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1"
                   >
                     <span>Read article</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B69A62]" strokeWidth={1.35} />
+                    <ArrowRight className="h-3.5 w-3.5 text-bronze" strokeWidth={1.35} />
                   </a>
                 </div>
               </article>
@@ -452,21 +401,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* SECTION F: CAREERS (Primary Navy Closing Band) */}
-      <section className="bg-[#101D32] text-[#F7F5EF]">
+      <section className="bg-navy text-paper">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-16 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#C7AD7A]">
+              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-gold">
                 Chambers Opportunities
               </p>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-[34px] sm:text-[40px] font-medium leading-[1.14] text-[#F7F5EF]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <h2 className="mt-4 font-display tracking-tight text-[34px] sm:text-[40px] font-bold leading-[1.14] text-paper">
                 Careers & Internships
               </h2>
             </div>
 
             <div className="lg:col-span-8">
-              <p className="font-sans text-[16px] sm:text-[17px] leading-[1.72] text-[#F7F5EF]/90 max-w-[66ch]">
+              <p className="font-sans text-[16px] sm:text-[17px] leading-[1.72] text-paper/90 max-w-[66ch]">
                 {FIRM_INFO.careersSummaryText}
               </p>
               <div className="mt-7">
@@ -476,10 +425,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('/careers');
                   }}
-                  className="focus-ring-dark inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#C7AD7A] border-b border-[#B69A62] pb-1 hover:text-[#F7F5EF] transition-colors"
+                  className="focus-ring-dark inline-flex items-center gap-2 font-sans text-[14px] font-medium text-gold border-b border-bronze pb-1 hover:text-paper transition-colors"
                 >
                   <span>Careers & Internships</span>
-                  <ArrowRight className="h-4 w-4 text-[#B69A62]" strokeWidth={1.35} />
+                  <ArrowRight className="h-4 w-4 text-bronze" strokeWidth={1.35} />
                 </a>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { FIRM_INFO } from '../data/chambersData';
 import { Wordmark } from './Wordmark';
@@ -26,6 +26,7 @@ interface HeaderProps {
 export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuDialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,13 +38,20 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   }, []);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!mobileMenuOpen) return;
+
+    const dialog = menuDialog.current;
+    dialog?.showModal();
+    document.body.style.overflow = 'hidden';
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
     return () => {
+      dialog?.close();
       document.body.style.overflow = '';
+      desktop.removeEventListener('change', closeOnDesktop);
     };
   }, [mobileMenuOpen]);
 
@@ -61,16 +69,16 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#F7F5EF] focus:text-[#101D32] focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:outline-2 focus:outline-[#B69A62]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-paper focus:text-navy focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:outline-2 focus:outline-bronze"
       >
         Skip to content
       </a>
 
       <header
-        className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
+        className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
           scrolled
-            ? 'bg-[#0A1424] border-[#B69A62]/35'
-            : 'bg-[#101D32] border-[#B69A62]/25'
+            ? 'bg-navy-deep border-bronze/35'
+            : 'bg-navy border-bronze/25'
         }`}
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 h-[74px] sm:h-[80px] flex items-center justify-between gap-6">
@@ -103,14 +111,14 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   aria-current={active ? 'page' : undefined}
                   className={`focus-ring-dark relative py-2 font-sans text-[13.5px] font-medium tracking-[0.02em] whitespace-nowrap shrink-0 transition-colors duration-200 ${
                     active
-                      ? 'text-[#F7F5EF]'
-                      : 'text-[#F7F5EF]/80 hover:text-[#C7AD7A]'
+                      ? 'text-paper'
+                      : 'text-paper/80 hover:text-gold'
                   }`}
                 >
                   {item.label}
                   {active && (
                     <span
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#B69A62]"
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-bronze"
                       aria-hidden="true"
                     />
                   )}
@@ -124,7 +132,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="focus-ring-dark lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#F7F5EF] hover:text-[#C7AD7A] transition-colors cursor-pointer"
+            className="focus-ring-dark lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-paper hover:text-gold transition-colors cursor-pointer"
           >
             <Menu className="h-6 w-6" strokeWidth={1.35} />
           </button>
@@ -133,27 +141,35 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
       {/* Full-screen Deep Navy Mobile Menu */}
       {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-[#0A1424] text-[#F7F5EF] flex flex-col justify-between px-6 py-6 overflow-y-auto lg:hidden"
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={menuDialog}
+          className="brand-backdrop fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-between overflow-y-auto bg-navy-deep px-6 py-6 text-paper open:flex lg:hidden"
           aria-label="Mobile Navigation"
+          onCancel={(event) => {
+            event.preventDefault();
+            menuDialog.current?.close();
+            setMobileMenuOpen(false);
+          }}
         >
           <div>
-            <div className="flex items-center justify-between border-b border-[#B69A62]/30 pb-4">
+            <div className="flex items-center justify-between border-b border-bronze/30 pb-4">
               <Wordmark variant="light" />
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                autoFocus
+                onClick={() => {
+                  menuDialog.current?.close();
+                  setMobileMenuOpen(false);
+                }}
                 aria-label="Close navigation menu"
-                className="focus-ring-dark min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#F7F5EF] hover:text-[#C7AD7A] transition-colors cursor-pointer"
+                className="focus-ring-dark min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-paper hover:text-gold transition-colors cursor-pointer"
               >
                 <X className="h-6 w-6" strokeWidth={1.35} />
               </button>
             </div>
 
             <nav className="mt-8 flex flex-col space-y-1" aria-label="Mobile Primary Navigation">
-              {NAV_ITEMS.map((item, idx) => {
+              {NAV_ITEMS.map((item) => {
                 const active = isActive(item.path);
                 return (
                   <a
@@ -164,18 +180,13 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                       handleNavClick(item.path);
                     }}
                     aria-current={active ? 'page' : undefined}
-                    className={`focus-ring-dark min-h-[50px] flex items-center justify-between border-b border-[#F7F5EF]/10 py-3 font-serif text-[25px] font-medium transition-colors ${
-                      active ? 'text-[#C7AD7A]' : 'text-[#F7F5EF] hover:text-[#C7AD7A]'
+                    className={`focus-ring-dark min-h-[50px] flex items-center justify-between border-b border-paper/10 py-3 font-display text-[25px] font-medium transition-colors ${
+                      active ? 'text-gold' : 'text-paper hover:text-gold'
                     }`}
                   >
-                    <span className="flex items-baseline gap-3.5">
-                      <span className="font-serif text-[14px] text-[#B69A62] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <span>{item.label}</span>
-                    </span>
+                    <span>{item.label}</span>
                     {active && (
-                      <span className="h-px w-6 bg-[#B69A62]" aria-hidden="true" />
+                      <span className="h-px w-6 bg-bronze" aria-hidden="true" />
                     )}
                   </a>
                 );
@@ -183,21 +194,21 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             </nav>
           </div>
 
-          <div className="mt-10 border-t border-[#B69A62]/30 pt-5">
-            <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#C7AD7A]">
+          <div className="mt-10 border-t border-bronze/30 pt-5">
+            <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-gold">
               Chambers Address
             </p>
-            <p className="mt-1.5 font-sans text-[14px] leading-[1.6] text-[#F7F5EF]/90">
+            <p className="mt-1.5 font-sans text-[14px] leading-[1.6] text-paper/90">
               {FIRM_INFO.address}
             </p>
             <a
               href={`mailto:${FIRM_INFO.email}`}
-              className="focus-ring-dark mt-3 inline-block font-sans text-[14px] text-[#C7AD7A] underline underline-offset-4"
+              className="focus-ring-dark mt-3 inline-block font-sans text-[14px] text-gold underline underline-offset-4"
             >
               {FIRM_INFO.email}
             </a>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

@@ -36,7 +36,7 @@ export function AboutPage() {
   }, []);
 
   return (
-    <div className="bg-[#F7F5EF]">
+    <div className="bg-paper">
       <PageBanner
         eyebrow={FIRM_INFO.locationLabel}
         title="About KEN Advocates"
@@ -48,7 +48,7 @@ export function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Sticky Left Sub-Navigation */}
           <aside className="lg:col-span-4 lg:sticky lg:top-[104px]">
-            <nav aria-label="About page sections" className="border-t border-[#E5E0D5]">
+            <nav aria-label="About page sections" className="border-t border-line">
               {ABOUT_SECTIONS.map((sec, idx) => {
                 const isCurrent = activeId === sec.id;
                 return (
@@ -60,20 +60,20 @@ export function AboutPage() {
                       setActiveId(sec.id);
                       document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`focus-ring-light flex items-center justify-between py-3.5 border-b border-[#E5E0D5] font-sans text-[14px] transition-colors ${
+                    className={`focus-ring-light flex items-center justify-between py-3.5 border-b border-line font-sans text-[14px] transition-colors ${
                       isCurrent
-                        ? 'text-[#101D32] font-semibold'
-                        : 'text-[#343B46] hover:text-[#101D32]'
+                        ? 'text-navy font-semibold'
+                        : 'text-ink hover:text-navy'
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <span className="font-serif text-[14px] text-[#B69A62] tabular-nums">
+                      <span className="font-display text-[14px] text-bronze tabular-nums">
                         0{idx + 1}
                       </span>
                       <span>{sec.label}</span>
                     </span>
                     {isCurrent && (
-                      <span className="h-px w-5 bg-[#B69A62]" aria-hidden="true" />
+                      <span className="h-px w-5 bg-bronze" aria-hidden="true" />
                     )}
                   </a>
                 );
@@ -84,11 +84,11 @@ export function AboutPage() {
           {/* Right Reading Column */}
           <div className="lg:col-span-8 space-y-14 max-w-[720px]">
             <section id="firm-overview" className="scroll-mt-28">
-              <h2 className="font-serif text-[28px] sm:text-[32px] font-medium text-[#101D32]">
+              <h2 className="font-display text-[28px] sm:text-[32px] font-medium text-navy">
                 Firm Overview
               </h2>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <p className="mt-5 font-sans text-[16px] leading-[1.72] text-[#343B46]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <p className="mt-5 font-sans text-[16px] leading-[1.72] text-ink">
                 {FIRM_INFO.aboutSummaryText}
               </p>
               <PlaceholderBlock
@@ -97,14 +97,14 @@ export function AboutPage() {
               />
             </section>
 
-            <div className="border-t border-[#E5E0D5]" />
+            <div className="border-t border-line" />
 
             <section id="nature-of-practice" className="scroll-mt-28">
-              <h2 className="font-serif text-[28px] sm:text-[32px] font-medium text-[#101D32]">
+              <h2 className="font-display text-[28px] sm:text-[32px] font-medium text-navy">
                 Nature of Practice
               </h2>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <p className="mt-5 font-sans text-[16px] leading-[1.72] text-[#343B46]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <p className="mt-5 font-sans text-[16px] leading-[1.72] text-ink">
                 {FIRM_INFO.heroSupportingText}
               </p>
               <PlaceholderBlock
@@ -121,40 +121,40 @@ export function AboutPage() {
             />
 
             <section id="jurisdiction-and-forums" className="scroll-mt-28">
-              <h2 className="font-serif text-[28px] sm:text-[32px] font-medium text-[#101D32]">
+              <h2 className="font-display text-[28px] sm:text-[32px] font-medium text-navy">
                 Jurisdiction and Forums
               </h2>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
               <PlaceholderBlock
                 className="mt-5"
                 text="[Jurisdiction and forums – verified roll of courts, tribunals, and arbitral forums across Tamil Nadu and India before which the partners and associates enter appearances, to be supplied by the firm.]"
               />
             </section>
 
-            <div className="border-t border-[#E5E0D5]" />
+            <div className="border-t border-line" />
 
             <section id="areas-of-work" className="scroll-mt-28">
-              <h2 className="font-serif text-[28px] sm:text-[32px] font-medium text-[#101D32]">
+              <h2 className="font-display text-[28px] sm:text-[32px] font-medium text-navy">
                 Areas of Work
               </h2>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
               <PlaceholderBlock
                 className="mt-5"
                 text="[Areas of work – editorial overview linking the firm’s nine practice areas to civil, commercial, insolvency, arbitration, regulatory, and domestic forums, to be supplied by the firm.]"
               />
             </section>
 
-            <div className="border-t border-[#E5E0D5]" />
+            <div className="border-t border-line" />
 
             <section id="chambers-location" className="scroll-mt-28">
-              <h2 className="font-serif text-[28px] sm:text-[32px] font-medium text-[#101D32]">
+              <h2 className="font-display text-[28px] sm:text-[32px] font-medium text-navy">
                 Chambers Location
               </h2>
-              <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-              <p className="mt-5 font-sans text-[16px] leading-[1.72] text-[#343B46]">
+              <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+              <p className="mt-5 font-sans text-[16px] leading-[1.72] text-ink">
                 The firm’s chambers are situated in George Town, Chennai, in close proximity to the High Court of Judicature at Madras and principal commercial courts:
               </p>
-              <p className="mt-3 font-sans text-[15px] font-medium text-[#101D32]">
+              <p className="mt-3 font-sans text-[15px] font-medium text-navy">
                 {FIRM_INFO.address}
               </p>
               <ArchitecturalFrame

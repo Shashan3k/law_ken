@@ -28,6 +28,11 @@ function getInitialDisclaimerStatus(): DisclaimerStatus {
   return 'pending';
 }
 
+function scrollToCurrentSection() {
+  const section = document.getElementById(window.location.hash.slice(1));
+  section?.scrollIntoView();
+}
+
 export default function App() {
   const [disclaimerStatus, setDisclaimerStatus] = useState<DisclaimerStatus>(
     getInitialDisclaimerStatus,
@@ -46,18 +51,17 @@ export default function App() {
     const [rawPath, hash] = target.split('#');
     const normalizedPath = rawPath || '/';
 
-    if (window.location.pathname !== normalizedPath || (hash && window.location.hash !== `#${hash}`)) {
+    const pathChanged = window.location.pathname !== normalizedPath;
+    if (target !== window.location.pathname + window.location.hash) {
       window.history.pushState(null, '', target);
     }
 
     setCurrentPath(normalizedPath);
 
-    if (hash) {
-      setTimeout(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (!pathChanged) {
+      scrollToCurrentSection();
     }
   }, []);
 
@@ -136,9 +140,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F7F5EF] text-[#343B46]">
+      <div className="min-h-screen flex flex-col bg-paper text-ink">
         <Header currentPath={currentPath} onNavigate={navigate} />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 scroll-mt-24">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPath}
@@ -146,6 +150,11 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              onAnimationComplete={() => {
+                if (window.location.pathname === currentPath && window.location.hash) {
+                  scrollToCurrentSection();
+                }
+              }}
             >
               {renderPage()}
             </motion.div>

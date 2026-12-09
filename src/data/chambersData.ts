@@ -22,7 +22,7 @@ export const FIRM_INFO = {
 };
 
 export const DISCLAIMER_CONTENT = {
-  heading: 'DISCLAIMER & ACKNOWLEDGEMENT',
+  heading: 'Disclaimer & Acknowledgement',
   lead: 'Under the rules of the Bar Council of India, advocates and law firms are prohibited from soliciting work or advertising in any form or manner. By clicking I Agree and proceeding to access this website, you acknowledge and confirm that:',
   points: [
     'There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from KEN Advocates or any of its partners or members to solicit any work through this website.',
@@ -34,15 +34,6 @@ export const DISCLAIMER_CONTENT = {
   declinedMessage:
     'You have chosen not to proceed. The contents of this website are available only upon acknowledgement of the disclaimer.',
 };
-
-export const HERO_FORUMS = [
-  'High Court of Judicature at Madras',
-  'National Company Law Tribunal (NCLT), Chennai Bench',
-  'Debts Recovery Tribunals (DRT)',
-  'Arbitral Tribunals',
-  'Commercial Courts and City Civil Court',
-  'Rent Courts under TN RLTOP',
-];
 
 export const FORUMS_ROLL = [
   {

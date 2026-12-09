@@ -35,12 +35,12 @@ const PRIVACY_SECTIONS = [
 
 export function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#F7F5EF]">
+    <div className="bg-paper">
       <PageBanner
         eyebrow="Statutory Compliance · Digital Personal Data Protection Act, 2023"
         title="Privacy Policy"
       >
-        <p className="mt-3 font-sans text-[14px] italic text-[#C7AD7A]">
+        <p className="mt-3 font-sans text-[14px] italic text-gold">
           Last updated: [Date to be supplied by firm]
         </p>
       </PageBanner>
@@ -48,14 +48,14 @@ export function PrivacyPolicyPage() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <aside className="lg:col-span-4 lg:sticky lg:top-[104px]">
-            <nav aria-label="Privacy policy contents" className="border-t border-[#E5E0D5]">
+            <nav aria-label="Privacy policy contents" className="border-t border-line">
               {PRIVACY_SECTIONS.map((sec) => (
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  className="focus-ring-light flex items-center gap-3 py-3.5 border-b border-[#E5E0D5] font-sans text-[14px] text-[#343B46] hover:text-[#101D32]"
+                  className="focus-ring-light flex items-center gap-3 py-3.5 border-b border-line font-sans text-[14px] text-ink hover:text-navy"
                 >
-                  <span className="font-serif text-[14px] text-[#B69A62] tabular-nums">
+                  <span className="font-display text-[14px] text-bronze tabular-nums">
                     {sec.numeral}
                   </span>
                   <span>{sec.title}</span>
@@ -67,10 +67,10 @@ export function PrivacyPolicyPage() {
           <div className="lg:col-span-8 max-w-[680px] space-y-10">
             {PRIVACY_SECTIONS.map((sec) => (
               <section key={sec.id} id={sec.id} className="scroll-mt-28">
-                <span className="font-serif text-[16px] text-[#B69A62] tabular-nums">
+                <span className="font-display text-[16px] text-bronze tabular-nums">
                   {sec.numeral}
                 </span>
-                <h2 className="mt-1 font-serif text-[28px] font-medium text-[#101D32]">
+                <h2 className="mt-1 font-display text-[28px] font-medium text-navy">
                   {sec.title}
                 </h2>
                 <PlaceholderBlock className="mt-4" text={sec.placeholder} />
@@ -116,12 +116,12 @@ const TERMS_SECTIONS = [
 
 export function TermsOfUsePage() {
   return (
-    <div className="bg-[#F7F5EF]">
+    <div className="bg-paper">
       <PageBanner
         eyebrow="Bar Council of India Rule 36 · Legal Notices"
         title="Disclaimer & Terms of Use"
       >
-        <p className="mt-3 font-sans text-[14px] italic text-[#C7AD7A]">
+        <p className="mt-3 font-sans text-[14px] italic text-gold">
           Last updated: [Date to be supplied by firm]
         </p>
       </PageBanner>
@@ -129,21 +129,21 @@ export function TermsOfUsePage() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <aside className="lg:col-span-4 lg:sticky lg:top-[104px]">
-            <nav aria-label="Terms of use contents" className="border-t border-[#E5E0D5]">
+            <nav aria-label="Terms of use contents" className="border-t border-line">
               <a
                 href="#regulatory-disclaimer"
-                className="focus-ring-light flex items-center gap-3 py-3.5 border-b border-[#E5E0D5] font-sans text-[14px] text-[#343B46] hover:text-[#101D32]"
+                className="focus-ring-light flex items-center gap-3 py-3.5 border-b border-line font-sans text-[14px] text-ink hover:text-navy"
               >
-                <span className="font-serif text-[14px] text-[#B69A62] tabular-nums">01</span>
+                <span className="font-display text-[14px] text-bronze tabular-nums">01</span>
                 <span>Regulatory Disclaimer</span>
               </a>
               {TERMS_SECTIONS.map((sec) => (
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  className="focus-ring-light flex items-center gap-3 py-3.5 border-b border-[#E5E0D5] font-sans text-[14px] text-[#343B46] hover:text-[#101D32]"
+                  className="focus-ring-light flex items-center gap-3 py-3.5 border-b border-line font-sans text-[14px] text-ink hover:text-navy"
                 >
-                  <span className="font-serif text-[14px] text-[#B69A62] tabular-nums">
+                  <span className="font-display text-[14px] text-bronze tabular-nums">
                     {sec.numeral}
                   </span>
                   <span>{sec.title}</span>
@@ -154,22 +154,22 @@ export function TermsOfUsePage() {
 
           <div className="lg:col-span-8 max-w-[680px] space-y-10">
             <section id="regulatory-disclaimer" className="scroll-mt-28">
-              <span className="font-serif text-[16px] text-[#B69A62] tabular-nums">01</span>
-              <h2 className="mt-1 font-serif text-[28px] font-medium text-[#101D32]">
+              <span className="font-display text-[16px] text-bronze tabular-nums">01</span>
+              <h2 className="mt-1 font-display text-[28px] font-medium text-navy">
                 {DISCLAIMER_CONTENT.heading}
               </h2>
-              <div className="mt-4 bg-[#FFFFFF] border border-[#E5E0D5] p-6 sm:p-7">
-                <p className="font-sans text-[15.5px] leading-[1.7] text-[#343B46] font-medium">
+              <div className="mt-4 bg-white border border-line p-6 sm:p-7">
+                <p className="font-sans text-[15.5px] leading-[1.7] text-ink font-medium">
                   {DISCLAIMER_CONTENT.lead}
                 </p>
                 <ul className="mt-4 space-y-3">
                   {DISCLAIMER_CONTENT.points.map((point, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 font-sans text-[15px] leading-[1.65] text-[#343B46]"
+                      className="flex items-start gap-3 font-sans text-[15px] leading-[1.65] text-ink"
                     >
                       <span
-                        className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-[#B69A62]"
+                        className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-bronze"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -181,10 +181,10 @@ export function TermsOfUsePage() {
 
             {TERMS_SECTIONS.map((sec) => (
               <section key={sec.id} id={sec.id} className="scroll-mt-28">
-                <span className="font-serif text-[16px] text-[#B69A62] tabular-nums">
+                <span className="font-display text-[16px] text-bronze tabular-nums">
                   {sec.numeral}
                 </span>
-                <h2 className="mt-1 font-serif text-[28px] font-medium text-[#101D32]">
+                <h2 className="mt-1 font-display text-[28px] font-medium text-navy">
                   {sec.title}
                 </h2>
                 <PlaceholderBlock className="mt-4" text={sec.placeholder} />
@@ -203,16 +203,16 @@ interface NotFoundPageProps {
 
 export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   return (
-    <div className="bg-[#F7F5EF] py-20 sm:py-28 px-5 sm:px-8">
-      <div className="mx-auto max-w-[600px] bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-8 sm:p-12">
-        <span className="font-serif text-[18px] text-[#B69A62] tracking-[0.14em] tabular-nums">
+    <div className="bg-paper py-20 sm:py-28 px-5 sm:px-8">
+      <div className="mx-auto max-w-[600px] bg-white border border-line rounded-[2px] p-8 sm:p-12">
+        <span className="font-display text-[18px] text-bronze tracking-[0.14em] tabular-nums">
           404
         </span>
-        <h1 className="mt-3 font-serif text-[36px] sm:text-[42px] font-medium text-[#101D32]">
+        <h1 className="mt-3 font-display text-[36px] sm:text-[42px] font-medium text-navy">
           Page not found
         </h1>
-        <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
-        <p className="mt-5 font-sans text-[16px] leading-[1.68] text-[#343B46]">
+        <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
+        <p className="mt-5 font-sans text-[16px] leading-[1.68] text-ink">
           The requested page does not exist or has been moved.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -222,7 +222,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="focus-ring-light font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1"
+            className="focus-ring-light font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1"
           >
             Return to Home
           </a>
@@ -232,7 +232,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
               e.preventDefault();
               onNavigate('/contact');
             }}
-            className="focus-ring-light font-sans text-[14px] font-medium text-[#101D32] border-b border-[#B69A62] pb-1"
+            className="focus-ring-light font-sans text-[14px] font-medium text-navy border-b border-bronze pb-1"
           >
             Contact Chambers
           </a>

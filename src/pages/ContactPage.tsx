@@ -87,7 +87,7 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-[#F7F5EF]">
+    <div className="bg-paper">
       <PageBanner
         eyebrow={FIRM_INFO.locationLabel}
         title="Chambers & Contact Information"
@@ -97,15 +97,15 @@ export function ContactPage() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left: Address & Particulars */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-7 sm:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-white border border-line rounded-[2px] p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <h2 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#101D32]">
+              <h2 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-navy">
                 Chambers Address
               </h2>
-              <div className="mt-3 h-px w-8 bg-[#B69A62]" aria-hidden="true" />
-              <address className="not-italic mt-5 font-serif text-[24px] leading-[1.4] text-[#101D32]">
+              <div className="mt-3 h-px w-8 bg-bronze" aria-hidden="true" />
+              <address className="not-italic mt-5 font-display text-[24px] leading-[1.4] text-navy">
                 KEN Advocates
-                <span className="block mt-1 font-sans text-[16px] leading-[1.65] text-[#343B46]">
+                <span className="block mt-1 font-sans text-[16px] leading-[1.65] text-ink">
                   {FIRM_INFO.address}
                 </span>
               </address>
@@ -114,16 +114,16 @@ export function ContactPage() {
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="focus-ring-light inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 border border-[#E5E0D5] bg-[#F7F5EF] rounded-[2px] font-sans text-[13px] font-medium text-[#101D32] hover:border-[#B69A62] transition-colors cursor-pointer"
+                  className="focus-ring-light inline-flex min-h-[44px] items-center gap-2 px-3.5 py-2 border border-line bg-paper rounded-[2px] font-sans text-[13px] font-medium text-navy hover:border-bronze transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#101D32]" strokeWidth={1.5} />
+                      <Check className="h-3.5 w-3.5 text-navy" strokeWidth={1.5} />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-[#B69A62]" strokeWidth={1.35} />
+                      <Copy className="h-3.5 w-3.5 text-bronze" strokeWidth={1.35} />
                       <span>Copy address</span>
                     </>
                   )}
@@ -131,27 +131,27 @@ export function ContactPage() {
               </div>
             </div>
 
-            <dl className="mt-8 pt-6 border-t border-[#E5E0D5] space-y-5">
+            <dl className="mt-8 pt-6 border-t border-line space-y-5">
               <div>
-                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-[#101D32]">
+                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-navy">
                   Telephone
                 </dt>
-                <dd className="mt-1 font-sans text-[14.5px] italic text-[#343B46]">
+                <dd className="mt-1 font-sans text-[14.5px] italic text-ink">
                   {FIRM_INFO.telephonePlaceholder}
-                  <span className="ml-2 text-[11px] not-italic tracking-[0.12em] uppercase text-[#343B46]">
+                  <span className="ml-2 text-[11px] not-italic tracking-[0.12em] uppercase text-ink">
                     (To be verified)
                   </span>
                 </dd>
               </div>
 
               <div>
-                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-[#101D32]">
+                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-navy">
                   Electronic Mail
                 </dt>
                 <dd className="mt-1 font-sans text-[15px]">
                   <a
                     href={`mailto:${FIRM_INFO.email}`}
-                    className="focus-ring-light text-[#101D32] underline underline-offset-4 decoration-[#B69A62]"
+                    className="focus-ring-light text-navy underline underline-offset-4 decoration-bronze"
                   >
                     {FIRM_INFO.email}
                   </a>
@@ -159,10 +159,10 @@ export function ContactPage() {
               </div>
 
               <div>
-                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-[#101D32]">
+                <dt className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-navy">
                   Office Hours
                 </dt>
-                <dd className="mt-1 font-sans text-[15px] text-[#343B46]">
+                <dd className="mt-1 font-sans text-[15px] text-ink">
                   {FIRM_INFO.officeHours}
                 </dd>
               </div>
@@ -170,19 +170,19 @@ export function ContactPage() {
           </div>
 
           {/* Right: Muted Precinct Map Schematic */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-5 sm:p-7 flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-white border border-line rounded-[2px] p-5 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E0D5]">
-                <span className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#101D32]">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
+                <span className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-navy">
                   George Town · Parry’s Corner Precinct
                 </span>
-                <span className="font-sans text-[12px] text-[#343B46] tabular-nums">
+                <span className="font-sans text-[12px] text-ink tabular-nums">
                   13.0897° N, 80.2877° E
                 </span>
               </div>
 
               {/* Desaturated Monochrome Cartographic SVG */}
-              <div className="mt-4 border border-[#E5E0D5] bg-[#F7F5EF] aspect-[16/10] w-full overflow-hidden">
+              <div className="mt-4 border border-line bg-paper aspect-[16/10] w-full overflow-hidden">
                 <svg
                   viewBox="0 0 640 400"
                   className="h-full w-full"
@@ -320,61 +320,61 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#E5E0D5] flex items-center justify-between">
-              <span className="font-sans text-[13px] text-[#343B46]">
+            <div className="mt-4 pt-3 border-t border-line flex items-center justify-between">
+              <span className="font-sans text-[13px] text-ink">
                 George Town, Chennai – 600001
               </span>
               <a
                 href="https://maps.google.com/?q=148+Moore+Street+Parrys+Corner+George+Town+Chennai+600001"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring-light inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-[#101D32] border-b border-[#B69A62] pb-0.5"
+                className="focus-ring-light inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-navy border-b border-bronze pb-0.5"
               >
                 <span>Open in Google Maps</span>
-                <ExternalLink className="h-3.5 w-3.5 text-[#B69A62]" strokeWidth={1.35} />
+                <ExternalLink className="h-3.5 w-3.5 text-bronze" strokeWidth={1.35} />
               </a>
             </div>
           </div>
         </div>
 
         {/* General Inquiry Form */}
-        <section className="mt-12 bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-7 sm:p-10">
+        <section className="mt-12 bg-white border border-line rounded-[2px] p-7 sm:p-10">
           <div className="max-w-[780px]">
-            <h2 className="font-serif text-[30px] sm:text-[34px] font-medium text-[#101D32]">
+            <h2 className="font-display text-[30px] sm:text-[34px] font-medium text-navy">
               General Inquiry Form
             </h2>
-            <div className="mt-3 h-px w-10 bg-[#B69A62]" aria-hidden="true" />
+            <div className="mt-3 h-px w-10 bg-bronze" aria-hidden="true" />
 
             {/* Prominent Warning Panel Above Form — EXACT TEXT */}
             <div
-              className="mt-6 border border-[#B69A62] bg-[#F7F5EF] px-5 py-4 sm:px-6 sm:py-5 flex items-start gap-3.5"
+              className="mt-6 border border-bronze bg-paper px-5 py-4 sm:px-6 sm:py-5 flex items-start gap-3.5"
               role="note"
             >
-              <Info className="h-5 w-5 text-[#101D32] shrink-0 mt-0.5" strokeWidth={1.35} aria-hidden="true" />
-              <p className="font-sans text-[14.5px] leading-[1.65] text-[#101D32]">
+              <Info className="h-5 w-5 text-navy shrink-0 mt-0.5" strokeWidth={1.35} aria-hidden="true" />
+              <p className="font-sans text-[14.5px] leading-[1.65] text-navy">
                 {FIRM_INFO.contactWarningText}
               </p>
             </div>
 
             {submitted ? (
               <div
-                className="mt-8 border border-[#E5E0D5] bg-[#F7F5EF] p-7 sm:p-8"
+                className="mt-8 border border-line bg-paper p-7 sm:p-8"
                 role="status"
                 aria-live="polite"
               >
-                <div className="flex items-center gap-2.5 text-[#101D32]">
-                  <Check className="h-5 w-5 text-[#B69A62]" strokeWidth={1.6} />
-                  <h3 className="font-serif text-[24px] font-medium">
+                <div className="flex items-center gap-2.5 text-navy">
+                  <Check className="h-5 w-5 text-bronze" strokeWidth={1.6} />
+                  <h3 className="font-display text-[24px] font-medium">
                     Your inquiry has been received.
                   </h3>
                 </div>
-                <p className="mt-3 font-sans text-[15px] leading-[1.65] text-[#343B46]">
+                <p className="mt-3 font-sans text-[15px] leading-[1.65] text-ink">
                   Thank you for writing to KEN Advocates. Please note that transmitting this inquiry does not create an advocate–client relationship.
                 </p>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="focus-ring-light mt-6 inline-flex min-h-[44px] items-center px-5 py-2.5 border border-[#101D32] bg-[#FFFFFF] text-[#101D32] font-sans text-[14px] font-medium rounded-[2px] hover:bg-[#F7F5EF] transition-colors cursor-pointer"
+                  className="focus-ring-light mt-6 inline-flex min-h-[44px] items-center px-5 py-2.5 border border-navy bg-white text-navy font-sans text-[14px] font-medium rounded-[2px] hover:bg-paper transition-colors cursor-pointer"
                 >
                   Submit another inquiry
                 </button>
@@ -386,7 +386,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-full-name"
-                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-[#101D32] mb-2"
+                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-navy mb-2"
                     >
                       Full Name
                     </label>
@@ -400,16 +400,16 @@ export function ContactPage() {
                       }}
                       aria-invalid={Boolean(errors.fullName)}
                       aria-describedby={errors.fullName ? 'error-full-name' : undefined}
-                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-[#FFFFFF] border rounded-[2px] font-sans text-[15px] text-[#101D32] ${
-                        errors.fullName ? 'border-[#101D32]' : 'border-[#E5E0D5]'
+                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[2px] font-sans text-[15px] text-navy ${
+                        errors.fullName ? 'border-navy' : 'border-line'
                       }`}
                     />
                     {errors.fullName && (
                       <p
                         id="error-full-name"
-                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-[#101D32]"
+                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-navy"
                       >
-                        <AlertCircle className="h-3.5 w-3.5 text-[#B69A62] shrink-0" />
+                        <AlertCircle className="h-3.5 w-3.5 text-bronze shrink-0" />
                         <span>{errors.fullName}</span>
                       </p>
                     )}
@@ -419,7 +419,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-[#101D32] mb-2"
+                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-navy mb-2"
                     >
                       Email Address
                     </label>
@@ -433,16 +433,16 @@ export function ContactPage() {
                       }}
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'error-email' : undefined}
-                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-[#FFFFFF] border rounded-[2px] font-sans text-[15px] text-[#101D32] ${
-                        errors.email ? 'border-[#101D32]' : 'border-[#E5E0D5]'
+                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[2px] font-sans text-[15px] text-navy ${
+                        errors.email ? 'border-navy' : 'border-line'
                       }`}
                     />
                     {errors.email && (
                       <p
                         id="error-email"
-                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-[#101D32]"
+                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-navy"
                       >
-                        <AlertCircle className="h-3.5 w-3.5 text-[#B69A62] shrink-0" />
+                        <AlertCircle className="h-3.5 w-3.5 text-bronze shrink-0" />
                         <span>{errors.email}</span>
                       </p>
                     )}
@@ -454,7 +454,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-number"
-                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-[#101D32] mb-2"
+                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-navy mb-2"
                     >
                       Contact Number
                     </label>
@@ -469,16 +469,16 @@ export function ContactPage() {
                       }}
                       aria-invalid={Boolean(errors.contactNumber)}
                       aria-describedby={errors.contactNumber ? 'error-contact-number' : undefined}
-                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-[#FFFFFF] border rounded-[2px] font-sans text-[15px] text-[#101D32] ${
-                        errors.contactNumber ? 'border-[#101D32]' : 'border-[#E5E0D5]'
+                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[2px] font-sans text-[15px] text-navy ${
+                        errors.contactNumber ? 'border-navy' : 'border-line'
                       }`}
                     />
                     {errors.contactNumber && (
                       <p
                         id="error-contact-number"
-                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-[#101D32]"
+                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-navy"
                       >
-                        <AlertCircle className="h-3.5 w-3.5 text-[#B69A62] shrink-0" />
+                        <AlertCircle className="h-3.5 w-3.5 text-bronze shrink-0" />
                         <span>{errors.contactNumber}</span>
                       </p>
                     )}
@@ -488,7 +488,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-[#101D32] mb-2"
+                      className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-navy mb-2"
                     >
                       Subject / Nature of Query
                     </label>
@@ -501,8 +501,8 @@ export function ContactPage() {
                       }}
                       aria-invalid={Boolean(errors.subject)}
                       aria-describedby={errors.subject ? 'error-subject' : undefined}
-                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-[#FFFFFF] border rounded-[2px] font-sans text-[15px] text-[#101D32] ${
-                        errors.subject ? 'border-[#101D32]' : 'border-[#E5E0D5]'
+                      className={`focus-ring-light w-full min-h-[44px] px-3.5 py-2.5 bg-white border rounded-[2px] font-sans text-[15px] text-navy ${
+                        errors.subject ? 'border-navy' : 'border-line'
                       }`}
                     >
                       <option value="">Select nature of query</option>
@@ -514,9 +514,9 @@ export function ContactPage() {
                     {errors.subject && (
                       <p
                         id="error-subject"
-                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-[#101D32]"
+                        className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-navy"
                       >
-                        <AlertCircle className="h-3.5 w-3.5 text-[#B69A62] shrink-0" />
+                        <AlertCircle className="h-3.5 w-3.5 text-bronze shrink-0" />
                         <span>{errors.subject}</span>
                       </p>
                     )}
@@ -527,7 +527,7 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-[#101D32] mb-2"
+                    className="block font-sans text-[12px] font-medium tracking-[0.12em] uppercase text-navy mb-2"
                   >
                     Brief Message (Non-Confidential)
                   </label>
@@ -541,16 +541,16 @@ export function ContactPage() {
                     }}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'error-message' : undefined}
-                    className={`focus-ring-light w-full px-3.5 py-3 bg-[#FFFFFF] border rounded-[2px] font-sans text-[15px] leading-[1.6] text-[#101D32] ${
-                      errors.message ? 'border-[#101D32]' : 'border-[#E5E0D5]'
+                    className={`focus-ring-light w-full px-3.5 py-3 bg-white border rounded-[2px] font-sans text-[15px] leading-[1.6] text-navy ${
+                      errors.message ? 'border-navy' : 'border-line'
                     }`}
                   />
                   {errors.message && (
                     <p
                       id="error-message"
-                      className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-[#101D32]"
+                      className="mt-1.5 flex items-center gap-1.5 font-sans text-[13px] text-navy"
                     >
-                      <AlertCircle className="h-3.5 w-3.5 text-[#B69A62] shrink-0" />
+                      <AlertCircle className="h-3.5 w-3.5 text-bronze shrink-0" />
                       <span>{errors.message}</span>
                     </p>
                   )}
@@ -567,15 +567,15 @@ export function ContactPage() {
                         if (errors.acknowledged)
                           setErrors((prev) => ({ ...prev, acknowledged: undefined }));
                       }}
-                      className="focus-ring-light mt-1 h-4 w-4 accent-[#101D32] shrink-0 cursor-pointer"
+                      className="focus-ring-light mt-1 h-4 w-4 accent-navy shrink-0 cursor-pointer"
                     />
-                    <span className="font-sans text-[14px] leading-[1.6] text-[#343B46]">
+                    <span className="font-sans text-[14px] leading-[1.6] text-ink">
                       I acknowledge the disclaimer above and confirm that this inquiry is self-initiated, contains no confidential or privileged material, and does not create an advocate–client relationship.
                     </span>
                   </label>
                   {errors.acknowledged && (
-                    <p className="mt-2 flex items-center gap-1.5 font-sans text-[13px] text-[#101D32]">
-                      <AlertCircle className="h-3.5 w-3.5 text-[#B69A62] shrink-0" />
+                    <p className="mt-2 flex items-center gap-1.5 font-sans text-[13px] text-navy">
+                      <AlertCircle className="h-3.5 w-3.5 text-bronze shrink-0" />
                       <span>{errors.acknowledged}</span>
                     </p>
                   )}
@@ -585,7 +585,7 @@ export function ContactPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="focus-ring-light min-h-[44px] px-7 py-3 bg-[#101D32] text-[#F7F5EF] font-sans text-[14px] font-medium tracking-[0.04em] rounded-[2px] hover:bg-[#0A1424] disabled:opacity-60 transition-colors cursor-pointer"
+                    className="focus-ring-light min-h-[44px] px-7 py-3 bg-navy text-paper font-sans text-[14px] font-medium tracking-[0.04em] rounded-[2px] hover:bg-navy-deep disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     {submitting ? 'Submitting…' : 'Submit Inquiry'}
                   </button>

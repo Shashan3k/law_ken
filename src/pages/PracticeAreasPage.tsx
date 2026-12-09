@@ -5,17 +5,7 @@ import { PlaceholderBlock } from '../components/PlaceholderBlock';
 import { PracticeIcon } from '../components/PracticeIcon';
 
 export function PracticeAreasPage() {
-  const [activeSlug, setActiveSlug] = useState(PRACTICE_AREAS[0].slug);
-
-  useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash) {
-      setActiveSlug(hash);
-      setTimeout(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-    }
-  }, []);
+  const [activeSlug, setActiveSlug] = useState(() => window.location.hash.slice(1) || PRACTICE_AREAS[0].slug);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -38,7 +28,7 @@ export function PracticeAreasPage() {
   }, []);
 
   return (
-    <div className="bg-[#F7F5EF]">
+    <div className="bg-paper">
       <PageBanner
         eyebrow={FIRM_INFO.locationLabel}
         title="Practice Areas"
@@ -50,11 +40,11 @@ export function PracticeAreasPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Sticky Index on Desktop */}
           <aside className="lg:col-span-4 lg:sticky lg:top-[104px]">
-            <div className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-5">
-              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#101D32] pb-3 border-b border-[#E5E0D5]">
+            <div className="bg-white border border-line rounded-[2px] p-5">
+              <p className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-navy pb-3 border-b border-line">
                 Index of Practice Areas
               </p>
-              <nav aria-label="Practice areas index" className="mt-1 divide-y divide-[#E5E0D5]/70">
+              <nav aria-label="Practice areas index" className="mt-1 divide-y divide-line/70">
                 {PRACTICE_AREAS.map((area) => {
                   const isCurrent = activeSlug === area.slug;
                   return (
@@ -69,11 +59,11 @@ export function PracticeAreasPage() {
                       }}
                       className={`focus-ring-light flex items-start gap-3 py-3 font-sans text-[13.5px] leading-[1.45] transition-colors ${
                         isCurrent
-                          ? 'text-[#101D32] font-semibold'
-                          : 'text-[#343B46] hover:text-[#101D32]'
+                          ? 'text-navy font-semibold'
+                          : 'text-ink hover:text-navy'
                       }`}
                     >
-                      <span className="font-serif text-[14px] text-[#B69A62] tabular-nums shrink-0 mt-0.5">
+                      <span className="font-display text-[14px] text-bronze tabular-nums shrink-0 mt-0.5">
                         {area.number}
                       </span>
                       <span className="flex-1">{area.pageTitle}</span>
@@ -90,16 +80,16 @@ export function PracticeAreasPage() {
               <section
                 key={area.slug}
                 id={area.slug}
-                className="scroll-mt-28 bg-[#FFFFFF] border border-[#E5E0D5] rounded-[2px] p-6 sm:p-9"
+                className="scroll-mt-28 bg-white border border-line rounded-[2px] p-6 sm:p-9"
               >
-                <div className="flex items-center justify-between border-b border-[#E5E0D5] pb-4">
-                  <span className="font-serif text-[34px] sm:text-[40px] font-medium leading-none text-[#B69A62] tabular-nums">
+                <div className="flex items-center justify-between border-b border-line pb-4">
+                  <span className="font-display text-[34px] sm:text-[40px] font-medium leading-none text-bronze tabular-nums">
                     {area.number}
                   </span>
-                  <PracticeIcon iconKey={area.iconKey} className="h-5 w-5 text-[#101D32]" />
+                  <PracticeIcon iconKey={area.iconKey} className="h-5 w-5 text-navy" />
                 </div>
 
-                <h2 className="mt-5 font-serif text-[28px] sm:text-[32px] font-medium leading-[1.2] text-[#101D32]">
+                <h2 className="mt-5 font-display text-[28px] sm:text-[32px] font-medium leading-[1.2] text-navy">
                   {area.pageTitle}
                 </h2>
 
@@ -108,9 +98,9 @@ export function PracticeAreasPage() {
                   text={area.descriptionPlaceholder}
                 />
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 border-t border-[#E5E0D5]">
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 border-t border-line">
                   <div>
-                    <h3 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#101D32]">
+                    <h3 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-navy">
                       Statutory Framework
                     </h3>
                     <PlaceholderBlock
@@ -120,7 +110,7 @@ export function PracticeAreasPage() {
                     />
                   </div>
                   <div>
-                    <h3 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#101D32]">
+                    <h3 className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-navy">
                       Forums
                     </h3>
                     <PlaceholderBlock
